@@ -1,5 +1,5 @@
 {
-  "version": "1",
+  "version": "2",
   "updatedAt": "2026-11-26",
   "profiles": [
     {
@@ -8,6 +8,7 @@
       "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
       "realm": "grupoalfarero.net",
       "validateTls": true,
+      "horizonBroker": "sys.grupoalfarero.net",
       "totp": {
         "digits": 6,
         "hash": "sha1",
@@ -20,6 +21,7 @@
       "privacyIdeaBaseUrl": "https://pi.example.candaladvisors",
       "realm": "candaladvisors.example",
       "validateTls": true,
+      "horizonBroker": "sys.candaladvisors.com",
       "totp": {
         "digits": 6,
         "hash": "sha1",
@@ -32,6 +34,7 @@
       "privacyIdeaBaseUrl": "https://pi.example.gruporichie",
       "realm": "gruporichie.example",
       "validateTls": true,
+      "horizonBroker": "sys.gruporichie.com",
       "totp": {
         "digits": 6,
         "hash": "sha1",
@@ -44,6 +47,7 @@
       "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
       "realm": "corptronics.example",
       "validateTls": true,
+      "horizonBroker": "sys.corptronics.com",
       "totp": {
         "digits": 6,
         "hash": "sha1",
