@@ -10,12 +10,14 @@ Non-secret connection profiles for the Workstation MFA Console / CLI. Publish th
 
    `https://raw.githubusercontent.com/lfbravini/workstation-mfa-profiles/main/catalog.json`
 
-4. After every catalog edit, bump `version` / `updatedAt` and regenerate the SHA-256 file:
+4. After every catalog edit, bump `version` / `updatedAt` and regenerate the SHA-256 file from **LF** bytes (GitHub raw serves LF; a Windows CRLF hash will mismatch):
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\catalog.json |
-     ForEach-Object { $_.Hash.ToLowerInvariant() } |
-     Set-Content -NoNewline .\catalog.json.sha256
+   $text = (Get-Content -Raw .\catalog.json) -replace "`r`n","`n" -replace "`r","`n"
+   [IO.File]::WriteAllText((Resolve-Path .\catalog.json), $text, [Text.UTF8Encoding]::new($false))
+   $bytes = [IO.File]::ReadAllBytes((Resolve-Path .\catalog.json))
+   $hash = ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes))).Replace("-","").ToLowerInvariant()
+   Set-Content -NoNewline .\catalog.json.sha256 $hash
    ```
 
 ## Org keys
