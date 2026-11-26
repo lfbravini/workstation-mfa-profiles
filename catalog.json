@@ -1,58 +1,116 @@
 {
-  "version": "2",
+  "version": "3",
   "updatedAt": "2026-11-26",
   "profiles": [
     {
-      "id": "grupoalfarero",
-      "displayName": "Grupo Alfarero",
+      "id": "grupoalfarero-alv",
+      "org": "grupoalfarero",
+      "displayName": "Arcillas La Victoria",
       "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
       "realm": "grupoalfarero.net",
       "validateTls": true,
-      "horizonBroker": "sys.grupoalfarero.net",
-      "totp": {
-        "digits": 6,
-        "hash": "sha1",
-        "period": 30
-      }
+      "horizonBroker": "alv.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
     },
     {
-      "id": "candaladvisors",
+      "id": "grupoalfarero-ai",
+      "org": "grupoalfarero",
+      "displayName": "Alfarería Internacional",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "grupoalfarero.net",
+      "validateTls": true,
+      "horizonBroker": "ai.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "grupoalfarero-ag",
+      "org": "grupoalfarero",
+      "displayName": "Arcillas Guanipa",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "grupoalfarero.net",
+      "validateTls": true,
+      "horizonBroker": "ag.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "grupoalfarero-alm",
+      "org": "grupoalfarero",
+      "displayName": "Alfarería La Maracayera",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "grupoalfarero.net",
+      "validateTls": true,
+      "horizonBroker": "alm.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "grupoalfarero-vda",
+      "org": "grupoalfarero",
+      "displayName": "Venezolana De Arcillas",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "grupoalfarero.net",
+      "validateTls": true,
+      "horizonBroker": "vda.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "grupoalfarero-ahv",
+      "org": "grupoalfarero",
+      "displayName": "Alfarería Hispano Venezolana",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "grupoalfarero.net",
+      "validateTls": true,
+      "horizonBroker": "ahv.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "grupoalfarero-mc",
+      "org": "grupoalfarero",
+      "displayName": "Materiales Carabobo",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "grupoalfarero.net",
+      "validateTls": true,
+      "horizonBroker": "mc.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "grupoalfarero-alp",
+      "org": "grupoalfarero",
+      "displayName": "Alfarería La Palma",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "grupoalfarero.net",
+      "validateTls": true,
+      "horizonBroker": "alp.grupoalfarero.net",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "importplastic-ipp",
+      "org": "importplastic",
+      "displayName": "Importplastic",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "importplastic.com",
+      "validateTls": true,
+      "horizonBroker": "ipp.importplastic.com",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "gruporichie-sys",
+      "org": "gruporichie",
+      "displayName": "Grupo Richie",
+      "privacyIdeaBaseUrl": "https://mfa.gruporichie.com",
+      "realm": "gruporichie.com",
+      "validateTls": true,
+      "horizonBroker": "sys.gruprichie.com",
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
+    },
+    {
+      "id": "candaladvisors-sys",
+      "org": "candaladvisors",
       "displayName": "Candal Advisors",
-      "privacyIdeaBaseUrl": "https://pi.example.candaladvisors",
-      "realm": "candaladvisors.example",
+      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
+      "realm": "candaladvisors.com",
       "validateTls": true,
       "horizonBroker": "sys.candaladvisors.com",
-      "totp": {
-        "digits": 6,
-        "hash": "sha1",
-        "period": 30
-      }
-    },
-    {
-      "id": "gruporichie",
-      "displayName": "Grupo Richie",
-      "privacyIdeaBaseUrl": "https://pi.example.gruporichie",
-      "realm": "gruporichie.example",
-      "validateTls": true,
-      "horizonBroker": "sys.gruporichie.com",
-      "totp": {
-        "digits": 6,
-        "hash": "sha1",
-        "period": 30
-      }
-    },
-    {
-      "id": "corptronics",
-      "displayName": "Corptronics",
-      "privacyIdeaBaseUrl": "https://mfa.corptronics.com",
-      "realm": "corptronics.example",
-      "validateTls": true,
-      "horizonBroker": "sys.corptronics.com",
-      "totp": {
-        "digits": 6,
-        "hash": "sha1",
-        "period": 30
-      }
+      "totp": { "digits": 6, "hash": "sha1", "period": 30 }
     }
   ]
 }

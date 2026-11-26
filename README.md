@@ -1,65 +1,72 @@
 # Workstation MFA — public connection profile catalog
 
-Non-secret connection profiles for the Workstation MFA Console / CLI. Publish this folder to a **public** GitHub repository, then point the app’s catalog URL at the raw `catalog.json`.
+Non-secret connection profiles for the Workstation MFA Console / CLI.
 
-## Publish
+## Live URL (app default)
 
-1. Create a public GitHub repo (for example `workstation-mfa-profiles`).
-2. Push the contents of this folder to the repo root (or keep the folder name and adjust the raw URL).
-3. Copy the raw URL into the app default / Console **Catalog URL** field, for example:
+`https://cdn.jsdelivr.net/gh/lfbravini/workstation-mfa-profiles@main/v1/catalog.json`
 
-   `https://cdn.jsdelivr.net/gh/lfbravini/workstation-mfa-profiles@main/v1/catalog.json`
+Also mirrored at repo root `catalog.json` and under `v1/`.
 
-   (`raw.githubusercontent.com` can cache or 404 sibling `.sha256` files; jsDelivr is the recommended default.)
+## Org keys vs profile ids
 
-4. After every catalog edit, bump `version` / `updatedAt` and regenerate the SHA-256 file from **LF** bytes (GitHub raw serves LF; a Windows CRLF hash will mismatch):
+| Concept | Field | Example |
+|---------|-------|---------|
+| Organization key (Console Fetch) | `org` | `grupoalfarero` → all Alfarero branches |
+| Branch / site label | `displayName` | `Arcillas La Victoria` |
+| Unique profile id (CLI `--profile-id`) | `id` | `grupoalfarero-alv` |
+| Show everything | org key `global` | entire catalog |
+
+Org keys in this catalog: `grupoalfarero`, `importplastic`, `gruporichie`, `candaladvisors`.
+
+CLI unattended onboard requires a concrete `--profile-id` (unique `id`). An org key is only accepted if it matches **exactly one** profile.
+
+## Publish / update
+
+1. Edit `catalog.json` (keep LF line endings).
+2. Bump `version` / `updatedAt`.
+3. Regenerate SHA-256 from LF bytes:
 
    ```powershell
    $text = (Get-Content -Raw .\catalog.json) -replace "`r`n","`n" -replace "`r","`n"
    [IO.File]::WriteAllText((Resolve-Path .\catalog.json), $text, [Text.UTF8Encoding]::new($false))
    $bytes = [IO.File]::ReadAllBytes((Resolve-Path .\catalog.json))
    $hash = ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes))).Replace("-","").ToLowerInvariant()
-   Set-Content -NoNewline .\catalog.json.sha256 $hash
+   [IO.File]::WriteAllText((Join-Path (Resolve-Path .) "catalog.json.sha256"), $hash, [Text.UTF8Encoding]::new($false))
    ```
 
-## Org keys
-
-| Key | Behavior |
-|-----|----------|
-| `grupoalfarero`, `candaladvisors`, `gruporichie`, `corptronics` | Load that profile only |
-| `global` | Load all profiles into the Console dropdown |
-
-CLI unattended onboard requires a concrete `--profile-id` (not `global`).
+4. Copy to `v1/` as well, commit, push.
+5. Purge jsDelivr: `https://purge.jsdelivr.net/gh/lfbravini/workstation-mfa-profiles@main/v1/catalog.json` (and `.sha256`).
 
 ## Rules
 
 - **Non-secret only** — no passwords, API keys, or tokens.
-- **No internal/RFC1918 brokers** in this public catalog. Put real Horizon Connection Server hosts in private overlays or local Browse JSON files.
-- Optional `catalog.json.sha256` (hex digest of `catalog.json` bytes). If present, the app verifies it; mismatch fails the fetch. If missing, load is allowed without claiming verified.
+- Prefer public DNS Horizon brokers (no RFC1918) in this public catalog.
+- Unique `id`; unique `(org, displayName)` pair.
+- Optional sibling `catalog.json.sha256`; if present, the app verifies it.
 
 ## Schema
 
 ```json
 {
-  "version": "1",
+  "version": "3",
   "updatedAt": "YYYY-MM-DD",
   "profiles": [
     {
-      "id": "org-key",
-      "displayName": "Display Name",
-      "privacyIdeaBaseUrl": "https://…",
-      "realm": "…",
+      "id": "grupoalfarero-alv",
+      "org": "grupoalfarero",
+      "displayName": "Arcillas La Victoria",
+      "privacyIdeaBaseUrl": "https://mfa.example.com",
+      "realm": "grupoalfarero.net",
       "validateTls": true,
-      "horizonBroker": "optional.public.fqdn",
+      "horizonBroker": "alv.grupoalfarero.net",
       "totp": { "digits": 6, "hash": "sha1", "period": 30 }
     }
   ]
 }
 ```
 
-## Adding an org
+## Adding a branch
 
-1. Append a profile object with a unique `id`.
-2. Bump `version` and `updatedAt`.
-3. Regenerate `catalog.json.sha256`.
-4. Commit and push.
+1. Append a profile with a new unique `id`, shared `org`, and distinct `displayName`.
+2. Bump `version` / `updatedAt`, regenerate hashes, push, purge CDN.
