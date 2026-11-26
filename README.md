@@ -8,7 +8,9 @@ Non-secret connection profiles for the Workstation MFA Console / CLI. Publish th
 2. Push the contents of this folder to the repo root (or keep the folder name and adjust the raw URL).
 3. Copy the raw URL into the app default / Console **Catalog URL** field, for example:
 
-   `https://raw.githubusercontent.com/lfbravini/workstation-mfa-profiles/main/catalog.json`
+   `https://cdn.jsdelivr.net/gh/lfbravini/workstation-mfa-profiles@main/v1/catalog.json`
+
+   (`raw.githubusercontent.com` can cache or 404 sibling `.sha256` files; jsDelivr is the recommended default.)
 
 4. After every catalog edit, bump `version` / `updatedAt` and regenerate the SHA-256 file from **LF** bytes (GitHub raw serves LF; a Windows CRLF hash will mismatch):
 
