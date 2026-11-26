@@ -1,0 +1,4 @@
+* text=auto eol=lf
+catalog.json text eol=lf
+v1/catalog.json text eol=lf
+*.sha256 text eol=lf
